@@ -1,0 +1,26 @@
+﻿[
+  {
+    "Uppercase": "A",
+    "Lowercase": "a",
+    "Transcription": "[А]",
+    "ExampleWord": "Amigo",
+    "Translation": "Друг",
+    "ImagePath": "Images/amigo.png"
+  },
+  {
+    "Uppercase": "B",
+    "Lowercase": "b",
+    "Transcription": "[БЭ]",
+    "ExampleWord": "Barco",
+    "Translation": "Корабль",
+    "ImagePath": "Images/barco.png"
+  },
+  {
+    "Uppercase": "Ñ",
+    "Lowercase": "ñ",
+    "Transcription": "[ЭНЬЕ]",
+    "ExampleWord": "España",
+    "Translation": "Испания",
+    "ImagePath": "Images/espana.png"
+  }
+]
