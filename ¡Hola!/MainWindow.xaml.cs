@@ -19,6 +19,48 @@ namespace _Hola_
         public MainWindow()
         {
             InitializeComponent();
+            InitializeLevels();
+        }
+
+        private AlphabetStorage alphabetStorage;
+        private LevelManager levelManager;
+        private void InitializeLevels()
+        {
+            string jsonPath = System.IO.Path.Combine(
+                AppDomain.CurrentDomain.BaseDirectory,
+                "Data",
+                "alphabet.json");
+
+            alphabetStorage = new AlphabetStorage();
+            alphabetStorage.LoadFromJson(jsonPath);
+
+            AlphabetLevel alphabetLevel = new AlphabetLevel(alphabetStorage.Letters);
+
+            levelManager = new LevelManager(new List<LearningLevel>{alphabetLevel});
+        }
+
+        private void AlphabetButton_Click(object sender, RoutedEventArgs e)
+        {
+            LearningLevel level = levelManager.GetLevel(1);
+
+            if (!level.IsUnlocked)
+            {
+                MessageBox.Show("Этот уровень пока закрыт.");
+                return;
+            }
+
+            AlphabetLevel alphabetLevel = (AlphabetLevel)level;
+
+            AlphabetItems.ItemsSource = alphabetLevel.Letters;
+
+            HomeView.Visibility = Visibility.Collapsed;
+            AlphabetView.Visibility = Visibility.Visible;
+        }
+
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            AlphabetView.Visibility = Visibility.Collapsed;
+            HomeView.Visibility = Visibility.Visible;
         }
     }
 }

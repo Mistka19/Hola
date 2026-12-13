@@ -10,10 +10,18 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Data\alphabet.json" />
+    <None Remove="Images\AlphabetBackground.jpg" />
     <None Remove="Images\Background.png" />
   </ItemGroup>
 
   <ItemGroup>
+    <Content Include="Data\alphabet.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Resource Include="Images\AlphabetBackground.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Images\Background.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>

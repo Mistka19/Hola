@@ -4,27 +4,22 @@ using System.Text;
 
 namespace _Hola_
 {
-    using System.Collections.Generic;
-
-    namespace _Hola_
+    public class AlphabetLevel : LearningLevel
     {
-        public class AlphabetLevel : LearningLevel
+        public IReadOnlyList<AlphabetLetter> Letters { get; }
+
+        public override string Description =>
+            "Изучение испанского алфавита";
+
+        public AlphabetLevel(IReadOnlyList<AlphabetLetter> letters)
         {
-            public IReadOnlyList<AlphabetLetter> Letters { get; }
+            Number = 1;
+            Title = "Испанский алфавит";
 
-            public override string Description =>
-                "Изучение испанского алфавита";
+            IsUnlocked = true;
+            IsCompleted = false;
 
-            public AlphabetLevel(IReadOnlyList<AlphabetLetter> letters)
-            {
-                Number = 1;
-                Title = "Испанский алфавит";
-
-                IsUnlocked = true;
-                IsCompleted = false;
-
-                Letters = letters;
-            }
+            Letters = letters;
         }
     }
 }

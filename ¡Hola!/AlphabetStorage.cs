@@ -17,20 +17,13 @@ namespace _Hola_
         }
 
         // 1. Загрузка шаблонов из JSON
-        public void LoadFromJson(string jsonPath, string iconsFolder)
+        public void LoadFromJson(string jsonPath)
         {
             if (!File.Exists(jsonPath))
             {
                 throw new FileNotFoundException(
                     "Файл не найден.",
                     jsonPath);
-            }
-
-            if (string.IsNullOrWhiteSpace(iconsFolder))
-            {
-                throw new ArgumentException(
-                    "Папка с картинками не указана.",
-                    nameof(iconsFolder));
             }
 
             string json = File.ReadAllText(jsonPath);
