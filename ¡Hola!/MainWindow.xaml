@@ -109,12 +109,14 @@
                             BorderThickness="0"
                             FontSize="25"
                             FontFamily="Segoe Script"
+                            Visibility="Collapsed"
                             Click="BackButton_Click"/>
 
                     <TextBlock Text="El alfabeto español"
                            FontSize="48"
                            FontWeight="Bold"
                            HorizontalAlignment="Center"
+                           Visibility="Collapsed"
                            VerticalAlignment="Center" Foreground="#FF402316" FontFamily="Segoe Script" TextAlignment="Center"/>
 
                 </DockPanel>
@@ -172,22 +174,27 @@
                 <!-- Подробная информация о букве -->
                 <Grid x:Name="LetterDetailView"
                       Visibility="Collapsed"
-                      Background="#F3EBDD">
+                      d:Visibility="Visible">
 
                     <StackPanel HorizontalAlignment="Center"
                 VerticalAlignment="Center"
-                Width="500">
+                Width="800">
+                        
 
-                        <Button Content="← К алфавиту"
-                HorizontalAlignment="Left"
-                Padding="15,8"
-                Click="BackToAlphabet_Click"/>
+                        <Button Content="←"
+                                HorizontalAlignment="Left"
+                                Padding="15,8"
+                                Background="#E9DCC4"
+                                BorderThickness="0"
+                                FontSize="25"
+                                FontFamily="Segoe Script"
+                                Click="BackToAlphabet_Click"/>
 
                         <TextBlock x:Name="DetailUppercase"
-                   FontSize="110"
-                   FontWeight="Bold"
-                   HorizontalAlignment="Center"
-                   Margin="0,20,0,0"/>
+                                   FontSize="110"
+                                   FontWeight="Bold"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,20,0,0"/>
 
                         <TextBlock x:Name="DetailLowercase"
                    FontSize="65"
