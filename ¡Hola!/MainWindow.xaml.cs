@@ -24,6 +24,7 @@ namespace _Hola_
 
         private AlphabetStorage alphabetStorage;
         private LevelManager levelManager;
+        private AlphabetLetter selectedLetter;
         private void InitializeLevels()
         {
             string jsonPath = System.IO.Path.Combine(
@@ -61,6 +62,34 @@ namespace _Hola_
         {
             AlphabetView.Visibility = Visibility.Collapsed;
             HomeView.Visibility = Visibility.Visible;
+        }
+
+        private void LetterCard_Click(object sender, MouseButtonEventArgs e)
+        {
+            Border card = sender as Border;
+
+            selectedLetter = card.DataContext as AlphabetLetter;
+
+            if (selectedLetter == null)
+                return;
+
+            DetailUppercase.Text = selectedLetter.Uppercase;
+            DetailLowercase.Text = selectedLetter.Lowercase;
+            DetailTranscription.Text = selectedLetter.Transcription;
+
+            DetailExampleWord.Text = selectedLetter.ExampleWord;
+            DetailTranslation.Text = selectedLetter.Translation;
+
+
+
+            AlphabetItems.Visibility = Visibility.Collapsed;
+            LetterDetailView.Visibility = Visibility.Visible;
+        }
+
+        private void BackToAlphabet_Click(object sender, RoutedEventArgs e)
+        {
+            LetterDetailView.Visibility = Visibility.Collapsed;
+            AlphabetItems.Visibility = Visibility.Visible;
         }
     }
 }

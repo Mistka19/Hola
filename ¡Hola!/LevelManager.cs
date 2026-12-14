@@ -16,8 +16,7 @@ namespace _Hola_
         // Получение уровня по его номеру
         public LearningLevel GetLevel(int number)
         {
-            LearningLevel level = levels.FirstOrDefault(
-                l => l.Number == number);
+            LearningLevel level = levels.FirstOrDefault(l => l.Number == number);
 
             if (level == null)
             {
@@ -35,8 +34,7 @@ namespace _Hola_
 
             level.IsCompleted = true;
 
-            LearningLevel nextLevel = levels.FirstOrDefault(
-                l => l.Number == number + 1);
+            LearningLevel nextLevel = levels.FirstOrDefault(l => l.Number == number + 1);
 
             if (nextLevel != null)
             {
