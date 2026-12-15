@@ -1,98 +1,92 @@
 ﻿<UserControl x:Class="_Hola_.AlphabetView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:_Hola_"
-             mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
-        <Grid x:Name="AlphabetView">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-            <Image Source="/Images/AlphabetBackground.jpg"
-           Stretch="Fill"/>
+    <Grid x:Name="AlphabetRoot">
 
-            <Grid Margin="30">
+        <Image Source="/Images/AlphabetBackground.jpg"
+               Stretch="Fill"/>
 
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
+        <Grid Margin="30">
 
-                <!-- Заголовок и кнопка назад -->
-                <DockPanel Grid.Row="0"
-                   Margin="0,0,0,25">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
 
-                    <Button Content="← Назад"
-                    Padding="15,8" 
-                        Width="149" Height="85"
+            <!-- Заголовок и кнопка назад -->
+            <DockPanel Grid.Row="0"
+                       Margin="0,0,0,25">
+
+                <Button Content="← Назад"
+                        Padding="15,8"
+                        Width="149"
+                        Height="85"
                         Background="#E9DCC4"
                         BorderThickness="0"
                         FontSize="25"
                         FontFamily="Segoe Script"
-                        Visibility="Collapsed"
                         Click="BackButton_Click"/>
 
-                    <TextBlock Text="El alfabeto español"
-                       FontSize="48"
-                       FontWeight="Bold"
-                       HorizontalAlignment="Center"
-                       Visibility="Collapsed"
-                       VerticalAlignment="Center" Foreground="#FF402316" FontFamily="Segoe Script" TextAlignment="Center"/>
+                <TextBlock Text="El alfabeto español"
+                           FontSize="48"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           Foreground="#FF402316"
+                           FontFamily="Segoe Script"
+                           TextAlignment="Center"/>
+            </DockPanel>
 
-                </DockPanel>
+            <!-- Карточки букв -->
+            <ScrollViewer Grid.Row="1"
+                          VerticalScrollBarVisibility="Auto">
 
-                <!-- Карточки букв -->
-                <ScrollViewer Grid.Row="1"
-                      VerticalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="AlphabetItems">
 
-                    <ItemsControl x:Name="AlphabetItems">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel HorizontalAlignment="Center"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
 
-                        <ItemsControl.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <WrapPanel HorizontalAlignment="Center"/>
-                            </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
 
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
+                            <Border Width="130"
+                                    Height="145"
+                                    Background="#F3EBDD"
+                                    CornerRadius="15"
+                                    Margin="8"
+                                    Padding="10"
+                                    Cursor="Hand"
+                                    MouseLeftButtonUp="LetterCard_Click">
 
-                                <Border Width="130"
-                                Height="145"
-                                Background="#F3EBDD"
-                                CornerRadius="15"
-                                Margin="8"
-                                Padding="10"
-                                Cursor="Hand"
-                                MouseLeftButtonUp="LetterCard_Click">
+                                <StackPanel VerticalAlignment="Center">
 
-                                    <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Uppercase}"
+                                               FontSize="38"
+                                               FontWeight="Bold"
+                                               HorizontalAlignment="Center"/>
 
-                                        <TextBlock Text="{Binding Uppercase}"
-                                           FontSize="38"
-                                           FontWeight="Bold"
-                                           HorizontalAlignment="Center"/>
+                                    <TextBlock Text="{Binding Lowercase}"
+                                               FontSize="25"
+                                               HorizontalAlignment="Center"/>
 
-                                        <TextBlock Text="{Binding Lowercase}"
-                                           FontSize="25"
-                                           HorizontalAlignment="Center"/>
+                                    <TextBlock Text="{Binding Transcription}"
+                                               FontSize="16"
+                                               HorizontalAlignment="Center"
+                                               Margin="0,8,0,0"/>
 
-                                        <TextBlock Text="{Binding Transcription}"
-                                           FontSize="16"
-                                           HorizontalAlignment="Center"
-                                           Margin="0,8,0,0"/>
+                                </StackPanel>
+                            </Border>
 
-                                    </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
 
-                                </Border>
+                </ItemsControl>
+            </ScrollViewer>
 
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-
-                    </ItemsControl>
-
-                </ScrollViewer>
-            </Grid>
         </Grid>
     </Grid>
 </UserControl>

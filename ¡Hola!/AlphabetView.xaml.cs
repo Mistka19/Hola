@@ -18,32 +18,43 @@ namespace _Hola_
     /// </summary>
     public partial class AlphabetView : UserControl
     {
-        public AlphabetView()
+        // Пользователь попросил вернуться назад
+        public event EventHandler? BackRequested;
+
+        // Пользователь выбрал букву
+        public event EventHandler<LetterSelectedEventArgs>? LetterSelected;
+        public AlphabetView(IReadOnlyList<AlphabetLetter> letters)
         {
             InitializeComponent();
+            AlphabetItems.ItemsSource = letters;
         }
 
-        private void AlphabetButton_Click(object sender, RoutedEventArgs e)
+       private void LetterCard_Click(object sender, MouseButtonEventArgs e)
         {
-            LearningLevel level = levelManager.GetLevel(1);
-
-            if (!level.IsUnlocked)
-            {
-                MessageBox.Show("Этот уровень пока закрыт.");
+            if (sender is not Border card)
                 return;
+
+            if (card.DataContext is not AlphabetLetter letter)
+                return;
+
+            LetterSelected?.Invoke(
+                this,
+                new LetterSelectedEventArgs(letter));
+        }
+
+        // Аргументы события выбора буквы
+        public class LetterSelectedEventArgs : EventArgs
+        {
+            public AlphabetLetter Letter { get; }
+
+            public LetterSelectedEventArgs(AlphabetLetter letter)
+            {
+                Letter = letter;
             }
-
-            AlphabetLevel alphabetLevel = (AlphabetLevel)level;
-
-            AlphabetItems.ItemsSource = alphabetLevel.Letters;
-
-            HomeView.Visibility = Visibility.Collapsed;
-            AlphabetView.Visibility = Visibility.Visible;
         }
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
-            AlphabetView.Visibility = Visibility.Collapsed;
-            HomeView.Visibility = Visibility.Visible;
+            BackRequested?.Invoke(this, EventArgs.Empty);
         }
     }
 }

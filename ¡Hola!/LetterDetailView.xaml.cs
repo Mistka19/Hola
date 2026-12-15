@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.Metrics;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -18,36 +19,20 @@ namespace _Hola_
     /// </summary>
     public partial class LetterDetailView : UserControl
     {
-        public LetterDetailView()
+        public event EventHandler? BackRequested;
+        public LetterDetailView(AlphabetLetter letter)
         {
             InitializeComponent();
+            DetailUppercase.Text = letter.Uppercase;
+            DetailLowercase.Text = letter.Lowercase;
+            DetailTranscription.Text = letter.Transcription;
+            DetailExampleWord.Text = letter.ExampleWord;
+            DetailTranslation.Text = letter.Translation;
         }
 
-        private void LetterCard_Click(object sender, MouseButtonEventArgs e)
-        {
-            Border card = sender as Border;
-
-            selectedLetter = card.DataContext as AlphabetLetter;
-
-            if (selectedLetter == null)
-                return;
-
-            DetailUppercase.Text = selectedLetter.Uppercase;
-            DetailLowercase.Text = selectedLetter.Lowercase;
-            DetailTranscription.Text = selectedLetter.Transcription;
-
-            DetailExampleWord.Text = selectedLetter.ExampleWord;
-            DetailTranslation.Text = selectedLetter.Translation;
-
-
-
-            AlphabetItems.Visibility = Visibility.Collapsed;
-            LetterDetailView.Visibility = Visibility.Visible;
-        }
         private void BackToAlphabet_Click(object sender, RoutedEventArgs e)
         {
-            LetterDetailView.Visibility = Visibility.Collapsed;
-            AlphabetItems.Visibility = Visibility.Visible;
+            BackRequested?.Invoke(this, EventArgs.Empty);
         }
     }
 }

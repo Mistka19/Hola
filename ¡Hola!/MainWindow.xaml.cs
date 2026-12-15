@@ -16,16 +16,15 @@ namespace _Hola_
     /// </summary>
     public partial class MainWindow : Window
     {
+        private AlphabetStorage alphabetStorage;
+        private LevelManager levelManager;
         public MainWindow()
         {
             InitializeComponent();
 
             InitializeLevels();
+            ShowHome();
         }
-
-        private AlphabetStorage alphabetStorage;
-        private LevelManager levelManager;
-        private AlphabetLetter selectedLetter;
         private void InitializeLevels()
         {
             string jsonPath = System.IO.Path.Combine(
@@ -42,22 +41,50 @@ namespace _Hola_
         }
         private void ShowHome()
         {
-            var view = new HomeView();
-            view.LevelSelected += (s, e) => OpenLevel(e.LevelNumber);
+            var view = new HomeView(levelManager.Levels);
+
+            view.LevelSelected += (sender, e) =>
+            {
+                OpenLevel(e.LevelNumber);
+            };
+
             ContentHost.Content = view;
         }
 
+        // Открываем выбранный уровень
         private void OpenLevel(int number)
         {
-            switch (number)
+            LearningLevel level = levelManager.GetLevel(number);
+
+            if (level is AlphabetLevel alphabetLevel)
             {
-                case 1:
-                    var alphabet = new AlphabetView(...);
-                    alphabet.BackRequested += (s, e) => ShowHome();
-                    ContentHost.Content = alphabet;
-                    break;
-                    // case 2: карточки слов — добавишь позже
+                var view = new AlphabetView(alphabetLevel.Letters);
+
+                view.BackRequested += (sender, e) =>
+                {
+                    ShowHome();
+                };
+
+                view.LetterSelected += (sender, e) =>
+                {
+                    ShowLetterDetails(e.Letter);
+                };
+
+                ContentHost.Content = view;
             }
+        }
+
+        // Показываем подробности выбранной буквы
+        private void ShowLetterDetails(AlphabetLetter letter)
+        {
+            var view = new LetterDetailView(letter);
+
+            view.BackRequested += (sender, e) =>
+            {
+                OpenLevel(1);
+            };
+
+            ContentHost.Content = view;
         }
     }
 }

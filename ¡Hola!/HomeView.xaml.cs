@@ -1,15 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace _Hola_
 {
@@ -19,20 +11,31 @@ namespace _Hola_
     public partial class HomeView : UserControl
     {
         // событие, которое поднимит "хост"
-        public event EventHandler<LevelSelectedEventArgs> LevelSelected;
-        public HomeView()
+        public event EventHandler<LevelSelectedEventArgs>? LevelSelected;
+        public HomeView(IReadOnlyList<LearningLevel> levels)
         {
             InitializeComponent();
+            LevelsItems.ItemsSource = levels;
         }
         private void LevelButton_Click(object sender, RoutedEventArgs e)
         {
-            int levelNumber = int.Parse((string)((Button)sender).Content);
-            LevelSelected?.Invoke(this, new LevelSelectedEventArgs(levelNumber));
+            {
+                if (sender is not Button button)
+                    return;
+
+                if (button.DataContext is not LearningLevel level)
+                    return;
+
+                LevelSelected?.Invoke(this, new LevelSelectedEventArgs(level.Number));
+            }
         }
         public class LevelSelectedEventArgs : EventArgs
         {
             public int LevelNumber { get; }
-            public LevelSelectedEventArgs(int levelNumber) => LevelNumber = levelNumber;
+            public LevelSelectedEventArgs(int levelNumber)
+            {
+                LevelNumber = levelNumber;
+            }
         }
     }
 }
