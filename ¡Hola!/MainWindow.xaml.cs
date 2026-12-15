@@ -19,6 +19,7 @@ namespace _Hola_
         public MainWindow()
         {
             InitializeComponent();
+
             InitializeLevels();
         }
 
@@ -39,57 +40,24 @@ namespace _Hola_
 
             levelManager = new LevelManager(new List<LearningLevel>{alphabetLevel});
         }
-
-        private void AlphabetButton_Click(object sender, RoutedEventArgs e)
+        private void ShowHome()
         {
-            LearningLevel level = levelManager.GetLevel(1);
+            var view = new HomeView();
+            view.LevelSelected += (s, e) => OpenLevel(e.LevelNumber);
+            ContentHost.Content = view;
+        }
 
-            if (!level.IsUnlocked)
+        private void OpenLevel(int number)
+        {
+            switch (number)
             {
-                MessageBox.Show("Этот уровень пока закрыт.");
-                return;
+                case 1:
+                    var alphabet = new AlphabetView(...);
+                    alphabet.BackRequested += (s, e) => ShowHome();
+                    ContentHost.Content = alphabet;
+                    break;
+                    // case 2: карточки слов — добавишь позже
             }
-
-            AlphabetLevel alphabetLevel = (AlphabetLevel)level;
-
-            AlphabetItems.ItemsSource = alphabetLevel.Letters;
-
-            HomeView.Visibility = Visibility.Collapsed;
-            AlphabetView.Visibility = Visibility.Visible;
-        }
-
-        private void BackButton_Click(object sender, RoutedEventArgs e)
-        {
-            AlphabetView.Visibility = Visibility.Collapsed;
-            HomeView.Visibility = Visibility.Visible;
-        }
-
-        private void LetterCard_Click(object sender, MouseButtonEventArgs e)
-        {
-            Border card = sender as Border;
-
-            selectedLetter = card.DataContext as AlphabetLetter;
-
-            if (selectedLetter == null)
-                return;
-
-            DetailUppercase.Text = selectedLetter.Uppercase;
-            DetailLowercase.Text = selectedLetter.Lowercase;
-            DetailTranscription.Text = selectedLetter.Transcription;
-
-            DetailExampleWord.Text = selectedLetter.ExampleWord;
-            DetailTranslation.Text = selectedLetter.Translation;
-
-
-
-            AlphabetItems.Visibility = Visibility.Collapsed;
-            LetterDetailView.Visibility = Visibility.Visible;
-        }
-
-        private void BackToAlphabet_Click(object sender, RoutedEventArgs e)
-        {
-            LetterDetailView.Visibility = Visibility.Collapsed;
-            AlphabetItems.Visibility = Visibility.Visible;
         }
     }
 }

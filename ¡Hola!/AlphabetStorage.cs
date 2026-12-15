@@ -31,12 +31,6 @@ namespace _Hola_
             List<AlphabetLetter> loadedLetters =
                 JsonSerializer.Deserialize<List<AlphabetLetter>>(json)
                 ?? new List<AlphabetLetter>();
-
-            if (loadedLetters.Count == 0)
-            {
-                throw new InvalidOperationException(
-                    "Список шаблонов противников пуст.");
-            }
             letters = loadedLetters;
         }
     }
