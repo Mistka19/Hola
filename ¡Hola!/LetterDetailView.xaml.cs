@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.Metrics;
 using System.Text;
@@ -30,22 +30,14 @@ namespace _Hola_
             DetailTranslation.Text = letter.Translation;
 
             // Загружаем картинку
-            string imagePath = System.IO.Path.Combine(
-                AppDomain.CurrentDomain.BaseDirectory,
-                letter.ImagePath);
+            string imagePath = letter.ImagePath.Replace('\\', '/');
 
-            if (System.IO.File.Exists(imagePath))
-            {
-                DetailImage.Source = new BitmapImage(
-                    new Uri(imagePath, UriKind.Absolute));
-            }
-            else
-            {
-                MessageBox.Show("Не найдена картинка: " + imagePath);
-            }
+            DetailImage.Source = new BitmapImage(
+                new Uri($"pack://application:,,,/{imagePath}",
+                        UriKind.Absolute));
         }
 
-        private void BackToAlphabet_Click(object sender, RoutedEventArgs e)
+        private void BackButton_Click(object sender, RoutedEventArgs e)
         {
             BackRequested?.Invoke(this, EventArgs.Empty);
         }
