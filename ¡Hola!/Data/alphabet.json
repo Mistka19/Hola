@@ -3,24 +3,216 @@
     "Uppercase": "A",
     "Lowercase": "a",
     "Transcription": "[А]",
-    "ExampleWord": "Amigo",
-    "Translation": "Друг",
-    "ImagePath": "Images/amigo.png"
+    "ExampleWord": "avión",
+    "Translation": "самолёт",
+    "ImagePath": "Images/Alphabet/avion.png"
   },
   {
     "Uppercase": "B",
     "Lowercase": "b",
     "Transcription": "[БЭ]",
-    "ExampleWord": "Barco",
-    "Translation": "Корабль",
-    "ImagePath": "Images/barco.png"
+    "ExampleWord": "barco",
+    "Translation": "корабль",
+    "ImagePath": "Images/Alphabet/barco.png"
+  },
+  {
+    "Uppercase": "C",
+    "Lowercase": "c",
+    "Transcription": "[СЭ]",
+    "ExampleWord": "casa",
+    "Translation": "дом",
+    "ImagePath": "Images/Alphabet/casa.png"
+  },
+  {
+    "Uppercase": "D",
+    "Lowercase": "d",
+    "Transcription": "[ДЭ]",
+    "ExampleWord": "dedo",
+    "Translation": "палец",
+    "ImagePath": "Images/Alphabet/dedo.png"
+  },
+  {
+    "Uppercase": "E",
+    "Lowercase": "e",
+    "Transcription": "[Э]",
+    "ExampleWord": "estrella",
+    "Translation": "звезда",
+    "ImagePath": "Images/Alphabet/estrella.png"
+  },
+  {
+    "Uppercase": "F",
+    "Lowercase": "f",
+    "Transcription": "[ЭФЭ]",
+    "ExampleWord": "familia",
+    "Translation": "семья",
+    "ImagePath": "Images/Alphabet/familia.png"
+  },
+  {
+    "Uppercase": "G",
+    "Lowercase": "g",
+    "Transcription": "[ХЭ]",
+    "ExampleWord": "gato",
+    "Translation": "кот",
+    "ImagePath": "Images/Alphabet/gato.png"
+  },
+  {
+    "Uppercase": "H",
+    "Lowercase": "h",
+    "Transcription": "[АЧЭ]",
+    "ExampleWord": "hola",
+    "Translation": "привет",
+    "ImagePath": "Images/Alphabet/hola.png"
+  },
+  {
+    "Uppercase": "I",
+    "Lowercase": "i",
+    "Transcription": "[И]",
+    "ExampleWord": "isla",
+    "Translation": "остров",
+    "ImagePath": "Images/Alphabet/isla.png"
+  },
+  {
+    "Uppercase": "J",
+    "Lowercase": "j",
+    "Transcription": "[ХОТА]",
+    "ExampleWord": "jardín",
+    "Translation": "сад",
+    "ImagePath": "Images/Alphabet/jardin.png"
+  },
+  {
+    "Uppercase": "K",
+    "Lowercase": "k",
+    "Transcription": "[КА]",
+    "ExampleWord": "kiwi",
+    "Translation": "киви",
+    "ImagePath": "Images/Alphabet/kiwi.png"
+  },
+  {
+    "Uppercase": "L",
+    "Lowercase": "l",
+    "Transcription": "[ЭЛЭ]",
+    "ExampleWord": "libro",
+    "Translation": "книга",
+    "ImagePath": "Images/Alphabet/libro.png"
+  },
+  {
+    "Uppercase": "M",
+    "Lowercase": "m",
+    "Transcription": "[ЭМЭ]",
+    "ExampleWord": "mesa",
+    "Translation": "стол",
+    "ImagePath": "Images/Alphabet/mesa.png"
+  },
+  {
+    "Uppercase": "N",
+    "Lowercase": "n",
+    "Transcription": "[ЭНЭ]",
+    "ExampleWord": "naranja",
+    "Translation": "апельсин",
+    "ImagePath": "Images/Alphabet/naranja.png"
   },
   {
     "Uppercase": "Ñ",
     "Lowercase": "ñ",
     "Transcription": "[ЭНЬЕ]",
-    "ExampleWord": "España",
-    "Translation": "Испания",
-    "ImagePath": "Images/espana.png"
+    "ExampleWord": "ñandú",
+    "Translation": "нанду",
+    "ImagePath": "Images/Alphabet/nandu.png"
+  },
+  {
+    "Uppercase": "O",
+    "Lowercase": "o",
+    "Transcription": "[О]",
+    "ExampleWord": "oso",
+    "Translation": "медведь",
+    "ImagePath": "Images/Alphabet/oso.png"
+  },
+  {
+    "Uppercase": "P",
+    "Lowercase": "p",
+    "Transcription": "[ПЭ]",
+    "ExampleWord": "perro",
+    "Translation": "собака",
+    "ImagePath": "Images/Alphabet/perro.png"
+  },
+  {
+    "Uppercase": "Q",
+    "Lowercase": "q",
+    "Transcription": "[КУ]",
+    "ExampleWord": "queso",
+    "Translation": "сыр",
+    "ImagePath": "Images/Alphabet/queso.png"
+  },
+  {
+    "Uppercase": "R",
+    "Lowercase": "r",
+    "Transcription": "[ЭРЭ]",
+    "ExampleWord": "rosa",
+    "Translation": "роза",
+    "ImagePath": "Images/Alphabet/rosa.png"
+  },
+  {
+    "Uppercase": "S",
+    "Lowercase": "s",
+    "Transcription": "[ЭСЭ]",
+    "ExampleWord": "sol",
+    "Translation": "солнце",
+    "ImagePath": "Images/Alphabet/sol.png"
+  },
+  {
+    "Uppercase": "T",
+    "Lowercase": "t",
+    "Transcription": "[ТЭ]",
+    "ExampleWord": "tomate",
+    "Translation": "помидор",
+    "ImagePath": "Images/Alphabet/tomate.png"
+  },
+  {
+    "Uppercase": "U",
+    "Lowercase": "u",
+    "Transcription": "[У]",
+    "ExampleWord": "uva",
+    "Translation": "виноград",
+    "ImagePath": "Images/Alphabet/uva.png"
+  },
+  {
+    "Uppercase": "V",
+    "Lowercase": "v",
+    "Transcription": "[УВЭ]",
+    "ExampleWord": "ventana",
+    "Translation": "окно",
+    "ImagePath": "Images/Alphabet/ventana.png"
+  },
+  {
+    "Uppercase": "W",
+    "Lowercase": "w",
+    "Transcription": "[УВЭ ДОБЛЭ]",
+    "ExampleWord": "wifi",
+    "Translation": "вай-фай",
+    "ImagePath": "Images/Alphabet/wifi.png"
+  },
+  {
+    "Uppercase": "X",
+    "Lowercase": "x",
+    "Transcription": "[ЭКИС]",
+    "ExampleWord": "xilófono",
+    "Translation": "ксилофон",
+    "ImagePath": "Images/Alphabet/xilofono.png"
+  },
+  {
+    "Uppercase": "Y",
+    "Lowercase": "y",
+    "Transcription": "[И ГРИЕГА]",
+    "ExampleWord": "yate",
+    "Translation": "яхта",
+    "ImagePath": "Images/Alphabet/yate.png"
+  },
+  {
+    "Uppercase": "Z",
+    "Lowercase": "z",
+    "Transcription": "[СЭТА]",
+    "ExampleWord": "zapato",
+    "Translation": "ботинок",
+    "ImagePath": "Images/Alphabet/zapato.png"
   }
 ]

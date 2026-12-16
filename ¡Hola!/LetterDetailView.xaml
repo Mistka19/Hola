@@ -2,30 +2,35 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <Grid>
-        <Grid.Background>
-            <ImageBrush ImageSource="/Images/AlphabetBackground.jpg"
-                        Stretch="Fill"/>
-        </Grid.Background>
+    <Grid Background="Transparent">
 
+        <!-- Пергаментная бумага поверх общего фона алфавита -->
+        <Image Source="/Images/DetailBackground.png"
+               Width="750"
+               Height="620"
+               Stretch="Fill"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center"
+               IsHitTestVisible="False"/>
+
+        <!-- Кнопка возврата -->
+        <Button Content="← К алфавиту"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Margin="30"
+                Padding="15,8"
+                FontSize="18"
+                Click="BackToAlphabet_Click"/>
+
+        <!-- Информация о выбранной букве -->
         <StackPanel HorizontalAlignment="Center"
                     VerticalAlignment="Center"
-                    Width="800">
-
-            <Button Content="← Назад"
-                    HorizontalAlignment="Left"
-                    Padding="15,8"
-                    Background="#E9DCC4"
-                    BorderThickness="0"
-                    FontSize="25"
-                    FontFamily="Segoe Script"
-                    Click="BackToAlphabet_Click"/>
+                    Width="480">
 
             <TextBlock x:Name="DetailUppercase"
                        FontSize="110"
                        FontWeight="Bold"
-                       HorizontalAlignment="Center"
-                       Margin="0,20,0,0"/>
+                       HorizontalAlignment="Center"/>
 
             <TextBlock x:Name="DetailLowercase"
                        FontSize="65"
@@ -36,11 +41,18 @@
                        HorizontalAlignment="Center"
                        Margin="0,15,0,0"/>
 
+            <!-- Картинка примера слова -->
+            <Image x:Name="DetailImage"
+                   Width="180"
+                   Height="130"
+                   Stretch="Uniform"
+                   Margin="0,15"/>
+
             <TextBlock x:Name="DetailExampleWord"
                        FontSize="35"
                        FontWeight="Bold"
                        HorizontalAlignment="Center"
-                       Margin="0,30,0,0"/>
+                       Margin="0,15,0,0"/>
 
             <TextBlock x:Name="DetailTranslation"
                        FontSize="22"
@@ -48,5 +60,6 @@
                        Margin="0,5,0,0"/>
 
         </StackPanel>
+
     </Grid>
 </UserControl>

@@ -28,6 +28,21 @@ namespace _Hola_
             DetailTranscription.Text = letter.Transcription;
             DetailExampleWord.Text = letter.ExampleWord;
             DetailTranslation.Text = letter.Translation;
+
+            // Загружаем картинку
+            string imagePath = System.IO.Path.Combine(
+                AppDomain.CurrentDomain.BaseDirectory,
+                letter.ImagePath);
+
+            if (System.IO.File.Exists(imagePath))
+            {
+                DetailImage.Source = new BitmapImage(
+                    new Uri(imagePath, UriKind.Absolute));
+            }
+            else
+            {
+                MessageBox.Show("Не найдена картинка: " + imagePath);
+            }
         }
 
         private void BackToAlphabet_Click(object sender, RoutedEventArgs e)

@@ -12,6 +12,33 @@
   <ItemGroup>
     <None Remove="Data\alphabet.json" />
     <None Remove="Images\AlphabetBackground.jpg" />
+    <None Remove="Images\Alphabet\avion.png" />
+    <None Remove="Images\Alphabet\barco.png" />
+    <None Remove="Images\Alphabet\casa.png" />
+    <None Remove="Images\Alphabet\dedo.png" />
+    <None Remove="Images\Alphabet\estrella.png" />
+    <None Remove="Images\Alphabet\familia.png" />
+    <None Remove="Images\Alphabet\gato.png" />
+    <None Remove="Images\Alphabet\hola.png" />
+    <None Remove="Images\Alphabet\isla.png" />
+    <None Remove="Images\Alphabet\jardin.png" />
+    <None Remove="Images\Alphabet\kiwi.png" />
+    <None Remove="Images\Alphabet\libro.png" />
+    <None Remove="Images\Alphabet\mesa.png" />
+    <None Remove="Images\Alphabet\nandu.png" />
+    <None Remove="Images\Alphabet\naranja.png" />
+    <None Remove="Images\Alphabet\oso.png" />
+    <None Remove="Images\Alphabet\perro.png" />
+    <None Remove="Images\Alphabet\queso.png" />
+    <None Remove="Images\Alphabet\rosa.png" />
+    <None Remove="Images\Alphabet\sol.png" />
+    <None Remove="Images\Alphabet\tomate.png" />
+    <None Remove="Images\Alphabet\uva.png" />
+    <None Remove="Images\Alphabet\ventana.png" />
+    <None Remove="Images\Alphabet\wifi.png" />
+    <None Remove="Images\Alphabet\xilofono.png" />
+    <None Remove="Images\Alphabet\yate.png" />
+    <None Remove="Images\Alphabet\zapato.png" />
     <None Remove="Images\Background.png" />
   </ItemGroup>
 
@@ -22,7 +49,91 @@
     <Resource Include="Images\AlphabetBackground.jpg">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Images\Alphabet\avion.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Alphabet\barco.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Alphabet\casa.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Alphabet\dedo.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Alphabet\estrella.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Alphabet\familia.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Alphabet\gato.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Alphabet\hola.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Alphabet\isla.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Alphabet\jardin.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Alphabet\kiwi.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Alphabet\libro.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Alphabet\mesa.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Alphabet\nandu.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Alphabet\naranja.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Alphabet\oso.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Alphabet\perro.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Alphabet\queso.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Alphabet\rosa.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Alphabet\sol.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Alphabet\tomate.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Alphabet\uva.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Alphabet\ventana.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Alphabet\wifi.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Alphabet\xilofono.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Alphabet\yate.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Alphabet\zapato.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Images\Background.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\DetailBackground.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
   </ItemGroup>
