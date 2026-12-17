@@ -69,6 +69,7 @@ namespace _Hola_
 
                 view.BackRequested += (sender, e) =>
                 {
+                    levelManager.CompleteLevel(1);
                     ShowHome();
                 };
 
@@ -76,6 +77,14 @@ namespace _Hola_
                 {
                     ShowLetterDetails(e.Letter);
                 };
+
+                ContentHost.Content = view;
+            }
+            else if (level is WordLevel wordLevel)
+            {
+                var view = new WordsView(wordStorage.Words);
+
+                view.BackRequested += (sender, e) => ShowHome();
 
                 ContentHost.Content = view;
             }

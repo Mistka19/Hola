@@ -54,5 +54,15 @@ namespace _Hola_
                 Word = word;
             }
         }
+
+        private void CategoryComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+
+        }
+
+        private void AddWordButton_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }

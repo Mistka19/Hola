@@ -9,6 +9,7 @@ namespace _Hola_
     internal class WordStorage
     {
         private List<WordItem> words;
+        private string jsonPath;
         public IReadOnlyList<WordItem> Words => words; //(Инкапсуляция) Это свойство позволяет другим классам получать список слов, но не позволяет напрямую добавлять или удалять элементы через это свойство.
 
         public WordStorage()
