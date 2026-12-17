@@ -1,0 +1,94 @@
+﻿<UserControl x:Class="_Hola_.WordsView"
+                          xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:_Hola_"
+             Background="Transparent">
+
+    <Grid x:Name="WordsRoot">
+
+        <!-- ОБЩИЙ ФОН АЛФАВИТА -->
+        <Image Source="/Images/AlphabetBackground.jpg"
+               Stretch="Fill"/>
+
+        <!-- ОСНОВНОЙ ЭКРАН СО СПИСКОМ БУКВ -->
+        <Grid x:Name="WordsListView"
+              Margin="30">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Заголовок и кнопка назад -->
+            <DockPanel Grid.Row="0"
+                       Margin="0,0,0,25">
+
+                <Button Content="← Назад"
+                        Padding="15,8"
+                        Width="149"
+                        Height="85"
+                        Background="#E9DCC4"
+                        BorderThickness="0"
+                        FontSize="25"
+                        FontFamily="Segoe Script"
+                        Click="BackButton_Click"/>
+
+                <TextBlock Text="¡Aprendamos palabras!"
+                           FontSize="48"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           Foreground="#FF402316"
+                           FontFamily="Segoe Script"
+                           TextAlignment="Center"/>
+            </DockPanel>
+
+            <!-- Карточки слов -->
+            <ScrollViewer x:Name="WordsScrollViewer"
+                          Grid.Row="1"
+                          VerticalScrollBarVisibility="Auto">
+
+                <ItemsControl x:Name="WordsItems">
+
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel HorizontalAlignment="Center"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+
+                            <Border Width="200" Height="150"
+                                    Background="#F3EBDD"
+                                    CornerRadius="15"
+                                    Margin="8"
+                                    Padding="10"
+                                    Cursor="Hand"
+                                    MouseLeftButtonUp="WordCard_Click">
+
+                                <StackPanel VerticalAlignment="Center">
+
+                                    <TextBlock Text="{Binding Spanish}"        FontSize="26" FontWeight="Bold"
+                                               HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"/>
+
+                                    <TextBlock Text="{Binding Transcription}"  FontSize="16"
+                                               HorizontalAlignment="Center" Margin="0,8,0,0"/>
+
+                                    <TextBlock Text="{Binding Russian}"        FontSize="14" FontStyle="Italic"
+                                               HorizontalAlignment="Center" Margin="0,8,0,0"/>
+
+                                </StackPanel>
+
+                            </Border>
+
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+
+                </ItemsControl>
+            </ScrollViewer>
+
+        </Grid>
+
+    </Grid>
+</UserControl>

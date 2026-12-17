@@ -1,0 +1,152 @@
+[
+  {
+    "Spanish": "hola",
+    "Russian": "привет",
+    "Transcription": "[ˈo.la]",
+    "Category": "Приветствия"
+  },
+  {
+    "Spanish": "adiós",
+    "Russian": "до свидания",
+    "Transcription": "[a.ˈðjos]",
+    "Category": "Приветствия"
+  },
+  {
+    "Spanish": "por favor",
+    "Russian": "пожалуйста",
+    "Transcription": "[poɾ fa.ˈβoɾ]",
+    "Category": "Приветствия"
+  },
+  {
+    "Spanish": "gracias",
+    "Russian": "спасибо",
+    "Transcription": "[ˈɡɾa.θjas]",
+    "Category": "Приветствия"
+  },
+  {
+    "Spanish": "buenos días",
+    "Russian": "доброе утро",
+    "Transcription": "[ˈbwe.nos ˈdi.as]",
+    "Category": "Приветствия"
+  },
+  {
+    "Spanish": "madre",
+    "Russian": "мать",
+    "Transcription": "[ˈma.ðɾe]",
+    "Category": "Семья"
+  },
+  {
+    "Spanish": "padre",
+    "Russian": "отец",
+    "Transcription": "[ˈpa.ðɾe]",
+    "Category": "Семья"
+  },
+  {
+    "Spanish": "hermano",
+    "Russian": "брат",
+    "Transcription": "[eɾ.ˈma.no]",
+    "Category": "Семья"
+  },
+  {
+    "Spanish": "hermana",
+    "Russian": "сестра",
+    "Transcription": "[eɾ.ˈma.na]",
+    "Category": "Семья"
+  },
+  {
+    "Spanish": "familia",
+    "Russian": "семья",
+    "Transcription": "[fa.ˈmi.lja]",
+    "Category": "Семья"
+  },
+  {
+    "Spanish": "pan",
+    "Russian": "хлеб",
+    "Transcription": "[pan]",
+    "Category": "Еда"
+  },
+  {
+    "Spanish": "manzana",
+    "Russian": "яблоко",
+    "Transcription": "[man.ˈθa.na]",
+    "Category": "Еда"
+  },
+  {
+    "Spanish": "leche",
+    "Russian": "молоко",
+    "Transcription": "[ˈle.tʃe]",
+    "Category": "Еда"
+  },
+  {
+    "Spanish": "queso",
+    "Russian": "сыр",
+    "Transcription": "[ˈke.so]",
+    "Category": "Еда"
+  },
+  {
+    "Spanish": "agua",
+    "Russian": "вода",
+    "Transcription": "[ˈa.ɣwa]",
+    "Category": "Еда"
+  },
+  {
+    "Spanish": "gato",
+    "Russian": "кот",
+    "Transcription": "[ˈga.to]",
+    "Category": "Животные"
+  },
+  {
+    "Spanish": "perro",
+    "Russian": "собака",
+    "Transcription": "[ˈpe.ro]",
+    "Category": "Животные"
+  },
+  {
+    "Spanish": "pájaro",
+    "Russian": "птица",
+    "Transcription": "[ˈpa.xa.ɾo]",
+    "Category": "Животные"
+  },
+  {
+    "Spanish": "caballo",
+    "Russian": "лошадь",
+    "Transcription": "[ka.ˈβa.ʝo]",
+    "Category": "Животные"
+  },
+  {
+    "Spanish": "pez",
+    "Russian": "рыба",
+    "Transcription": "[peθ]",
+    "Category": "Животные"
+  },
+  {
+    "Spanish": "casa",
+    "Russian": "дом",
+    "Transcription": "[ˈka.sa]",
+    "Category": "Дом"
+  },
+  {
+    "Spanish": "ventana",
+    "Russian": "окно",
+    "Transcription": "[ben.ˈta.na]",
+    "Category": "Дом"
+  },
+  {
+    "Spanish": "mesa",
+    "Russian": "стол",
+    "Transcription": "[ˈme.sa]",
+    "Category": "Дом"
+  },
+  {
+    "Spanish": "silla",
+    "Russian": "стул",
+    "Transcription": "[ˈsi.ʝa]",
+    "Category": "Дом"
+  },
+  {
+    "Spanish": "puerta",
+    "Russian": "дверь",
+    "Transcription": "[ˈpweɾ.ta]",
+    "Category": "Дом"
+  }
+]

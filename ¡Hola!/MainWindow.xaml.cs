@@ -17,6 +17,7 @@ namespace _Hola_
     public partial class MainWindow : Window
     {
         private AlphabetStorage alphabetStorage;
+        private WordStorage wordStorage;
         private LevelManager levelManager;
         public MainWindow()
         {
@@ -27,17 +28,23 @@ namespace _Hola_
         }
         private void InitializeLevels()
         {
-            string jsonPath = System.IO.Path.Combine(
+            string alphabetPath = System.IO.Path.Combine(
                 AppDomain.CurrentDomain.BaseDirectory,
                 "Data",
                 "alphabet.json");
 
             alphabetStorage = new AlphabetStorage();
-            alphabetStorage.LoadFromJson(jsonPath);
-
+            alphabetStorage.LoadFromJson(alphabetPath);
             AlphabetLevel alphabetLevel = new AlphabetLevel(alphabetStorage.Letters);
-
-            levelManager = new LevelManager(new List<LearningLevel>{alphabetLevel});
+            string wordsPath = System.IO.Path.Combine(
+                AppDomain.CurrentDomain.BaseDirectory,
+                "Data",
+                "words.json");
+            wordStorage = new WordStorage();
+            wordStorage.LoadFromJson(wordsPath);
+            WordLevel wordLevel = new WordLevel(wordStorage.Words);
+            levelManager = new LevelManager(
+                            new List<LearningLevel> { alphabetLevel, wordLevel });
         }
         private void ShowHome()
         {

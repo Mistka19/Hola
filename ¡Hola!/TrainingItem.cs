@@ -19,6 +19,7 @@ namespace _Hola_
 
         public abstract string GetQuestion();
         public abstract string GetAnswer();
-        public abstract bool Check(string userAnswer);
+        public virtual bool Check(string userAnswer) =>
+        string.Equals(userAnswer?.Trim(), Russian, StringComparison.OrdinalIgnoreCase);
     }
 }
