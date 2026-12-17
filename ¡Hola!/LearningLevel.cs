@@ -12,6 +12,6 @@ namespace _Hola_
         public bool IsUnlocked { get; set; }
 
         public bool IsCompleted { get; set; }
-         public abstract string Description { get; }
+        public abstract string Description { get; }
     }
 }
