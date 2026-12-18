@@ -25,13 +25,31 @@ namespace _Hola_
                     "Файл не найден.",
                     jsonPath);
             }
-
+            this.jsonPath = jsonPath;
             string json = File.ReadAllText(jsonPath);
 
             List<WordItem> loadedWords =
                 JsonSerializer.Deserialize<List<WordItem>>(json)
                 ?? new List<WordItem>();
             words = loadedWords;
+        }
+
+        public void SaveToJson(string path)
+        {
+            string json = JsonSerializer.Serialize(
+                words,
+                new JsonSerializerOptions
+                {
+                    WriteIndented = true
+                });
+
+            File.WriteAllText(path, json);
+        }
+
+        public void AddWord(WordItem word)
+        {
+            words.Add(word);
+            SaveToJson(jsonPath);
         }
     }
 }
