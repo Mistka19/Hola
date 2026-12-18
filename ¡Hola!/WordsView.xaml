@@ -3,6 +3,81 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:_Hola_"
              Background="Transparent">
+    <UserControl.Resources>
+
+        <!-- Элементы выпадающего списка -->
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontFamily" Value="Segoe Script"/>
+            <Setter Property="Padding" Value="15,6"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border x:Name="itemBorder" Background="Transparent"
+                            Padding="{TemplateBinding Padding}">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="itemBorder" Property="Background" Value="#E9DCC4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Сам комбобокс -->
+        <Style x:Key="FancyComboBox" TargetType="ComboBox">
+            <Setter Property="FontFamily" Value="Segoe Script"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="Foreground" Value="#FF402316"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <!-- видимая часть: рамка + выбранное слово + стрелка -->
+                            <ToggleButton x:Name="Toggle" Focusable="False"
+                                      IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border Background="#F3EBDD" BorderBrush="#FF402316"
+                                            BorderThickness="2" CornerRadius="12">
+                                            <Grid>
+                                                <ContentPresenter Margin="15,0,40,0"
+                                                              Content="{TemplateBinding Content}"
+                                                              VerticalAlignment="Center"/>
+                                                <TextBlock Text="▾" FontSize="18"
+                                                       HorizontalAlignment="Right"
+                                                       VerticalAlignment="Center"
+                                                       Margin="0,0,14,0"/>
+                                            </Grid>
+                                        </Border>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+
+                            <!-- выпадающий список -->
+                            <Popup x:Name="Popup" Placement="Bottom"
+                               IsOpen="{TemplateBinding IsDropDownOpen}"
+                               AllowsTransparency="True" Focusable="False"
+                               PopupAnimation="Fade">
+                                <Border Background="#F3EBDD" BorderBrush="#FF402316"
+                                    BorderThickness="2" CornerRadius="12"
+                                    MinWidth="{TemplateBinding ActualWidth}"
+                                    MaxHeight="300">
+                                    <ScrollViewer>
+                                        <StackPanel IsItemsHost="True"/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </UserControl.Resources>
 
     <Grid x:Name="WordsRoot">
 
@@ -41,7 +116,7 @@
                            VerticalAlignment="Center"
                            Foreground="#FF402316"
                            FontFamily="Segoe Script"
-                           TextAlignment="Center"/>
+                           TextAlignment="Center" Margin="0,0,149,0"/>
             </DockPanel>
 
             <StackPanel Grid.Row="1" Orientation="Horizontal"
@@ -52,8 +127,9 @@
                FontFamily="Segoe Script"/>
 
                 <ComboBox x:Name="CategoryComboBox"
-              Width="220" Height="45" FontSize="20"
-              SelectionChanged="CategoryComboBox_SelectionChanged"/>
+          Style="{StaticResource FancyComboBox}"
+          Width="220" Height="45"
+          SelectionChanged="CategoryComboBox_SelectionChanged"/>
 
                 <Button Content="＋ Добавить слово"
             Padding="15,8" Margin="20,0,0,0"
@@ -92,9 +168,6 @@
                                                HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"/>
 
                                     <TextBlock Text="{Binding Transcription}"  FontSize="16"
-                                               HorizontalAlignment="Center" Margin="0,8,0,0"/>
-
-                                    <TextBlock Text="{Binding Russian}"        FontSize="14" FontStyle="Italic"
                                                HorizontalAlignment="Center" Margin="0,8,0,0"/>
 
                                 </StackPanel>

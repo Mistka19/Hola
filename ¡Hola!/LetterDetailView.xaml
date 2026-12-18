@@ -39,7 +39,7 @@
                            VerticalAlignment="Center"
                            Foreground="#FF402316"
                            FontFamily="Segoe Script"
-                           TextAlignment="Center"/>
+                           TextAlignment="Center" Margin="0,0,149,0"/>
             </DockPanel>
 
             <!-- Карточка детали буквы -->

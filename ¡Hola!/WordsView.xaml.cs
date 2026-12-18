@@ -22,11 +22,24 @@ namespace _Hola_
 
         // событие «выбрали слово» — на будущее, когда появится экран тренировки
         public event EventHandler<WordSelectedEventArgs>? WordSelected;
+        private List<WordItem> allWords;
 
         public WordsView(IReadOnlyList<WordItem> words)
         {
             InitializeComponent();
-            WordsItems.ItemsSource = words;
+            allWords = words.ToList();
+            CategoryComboBox.Items.Add("Все категории");
+            var categories = allWords
+           .Select(word => word.Category)
+           .Distinct()
+           .OrderBy(category => category);
+
+            foreach (var category in categories)
+            {
+                CategoryComboBox.Items.Add(category);
+            }
+
+            CategoryComboBox.SelectedIndex = 0;
         }
 
         private void WordCard_Click(object sender, MouseButtonEventArgs e)
@@ -57,7 +70,24 @@ namespace _Hola_
 
         private void CategoryComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+            if (allWords == null)
+                return;
 
+            string? selectedCategory =
+                CategoryComboBox.SelectedItem?.ToString();
+
+            if (selectedCategory == "Все категории")
+            {
+                WordsItems.ItemsSource = allWords;
+            }
+            else
+            {
+                var filteredWords = allWords
+                    .Where(word => word.Category == selectedCategory)
+                    .ToList();
+
+                WordsItems.ItemsSource = filteredWords;
+            }
         }
 
         private void AddWordButton_Click(object sender, RoutedEventArgs e)

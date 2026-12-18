@@ -17,12 +17,12 @@ namespace _Hola_
     public partial class MainWindow : Window
     {
         private AlphabetStorage alphabetStorage;
+        private List<WordItem> allWords;
         private WordStorage wordStorage;
         private LevelManager levelManager;
         public MainWindow()
         {
             InitializeComponent();
-
             InitializeLevels();
             ShowHome();
         }
@@ -83,6 +83,10 @@ namespace _Hola_
             else if (level is WordLevel wordLevel)
             {
                 var view = new WordsView(wordStorage.Words);
+                view.WordSelected += (sender, e) =>
+                {
+                    ShowWordDetails(e.Word);
+                };
 
                 view.BackRequested += (sender, e) => ShowHome();
 
@@ -98,6 +102,18 @@ namespace _Hola_
             view.BackRequested += (sender, e) =>
             {
                 OpenLevel(1);
+            };
+
+            ContentHost.Content = view;
+        }
+
+        private void ShowWordDetails(WordItem word)
+        {
+            var view = new WordDetailView(word);
+
+            view.BackRequested += (sender, e) =>
+            {
+                OpenLevel(2);
             };
 
             ContentHost.Content = view;
