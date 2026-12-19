@@ -2,10 +2,10 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Добавление слова"
-        Height="640"
-        Width="380"
-        MinHeight="520"
-        MinWidth="340"
+        Height="720"
+        Width="520"
+        MinHeight="650"
+        MinWidth="450"
         WindowStartupLocation="CenterOwner"
         ResizeMode="CanResize">
 
@@ -13,21 +13,24 @@
 
         <!-- Подписи над полями -->
         <Style x:Key="FieldLabel" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="22"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="Foreground" Value="#493322"/>
-            <Setter Property="Margin" Value="0,0,0,6"/>
+            <Setter Property="FontFamily" Value="Segoe Script"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
         </Style>
 
         <!-- Текстовые поля -->
         <Style x:Key="InputField" TargetType="TextBox">
-            <Setter Property="Height" Value="48"/>
-            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
             <Setter Property="Foreground" Value="#493322"/>
             <Setter Property="Background" Value="#F5EBD8"/>
             <Setter Property="BorderBrush" Value="#987653"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="6"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Padding" Value="12,5"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="HorizontalAlignment" Value="Stretch"/>
 
@@ -38,7 +41,7 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="12">
+                                CornerRadius="10">
 
                             <ScrollViewer x:Name="PART_ContentHost"
                                           Margin="{TemplateBinding Padding}"
@@ -60,21 +63,77 @@
             </Setter>
         </Style>
 
+        <!-- Выпадающий список -->
+        <Style x:Key="FancyComboBox" TargetType="ComboBox">
+            <Setter Property="Height" Value="48"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Foreground" Value="#493322"/>
+            <Setter Property="Background" Value="#F5EBD8"/>
+            <Setter Property="BorderBrush" Value="#987653"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
         <!-- Элементы выпадающего списка -->
         <Style TargetType="ComboBoxItem">
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="Foreground" Value="#493322"/>
+            <Setter Property="Padding" Value="12,9"/>
+
+            <Style.Triggers>
+                <Trigger Property="IsHighlighted" Value="True">
+                    <Setter Property="Background" Value="#E9DCC4"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Кнопки -->
+        <Style x:Key="FormButton" TargetType="Button">
+            <Setter Property="Width" Value="155"/>
+            <Setter Property="Height" Value="50"/>
             <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="FontFamily" Value="Segoe Script"/>
-            <Setter Property="Padding" Value="16,10"/>
+            <Setter Property="Foreground" Value="#493322"/>
+            <Setter Property="Background" Value="#E9D6B8"/>
+            <Setter Property="BorderBrush" Value="#987653"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="7,0"/>
+
             <Setter Property="Template">
                 <Setter.Value>
-                    <ControlTemplate TargetType="ComboBoxItem">
-                        <Border x:Name="itemBorder" Background="Transparent"
-                                Padding="{TemplateBinding Padding}">
-                            <ContentPresenter/>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="12">
+
+                            <ContentPresenter
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"/>
                         </Border>
+
                         <ControlTemplate.Triggers>
-                            <Trigger Property="IsHighlighted" Value="True">
-                                <Setter TargetName="itemBorder" Property="Background" Value="#E9DCC4"/>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#DCC29D"/>
+                            </Trigger>
+
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#C9AA80"/>
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Opacity"
+                                        Value="0.5"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -82,157 +141,117 @@
             </Setter>
         </Style>
 
-        <!-- Сам комбобокс -->
-        <Style x:Key="FancyComboBox" TargetType="ComboBox">
-            <Setter Property="FontFamily" Value="Segoe Script"/>
-            <Setter Property="FontSize" Value="18"/>
-            <Setter Property="Height" Value="50"/>
-            <Setter Property="HorizontalAlignment" Value="Stretch"/>
-            <Setter Property="Foreground" Value="#FF402316"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="ComboBox">
-                        <Grid>
-                            <!-- видимая часть: рамка + выбранное слово + стрелка -->
-                            <ToggleButton x:Name="Toggle" Focusable="False"
-                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
-                                <ToggleButton.Template>
-                                    <ControlTemplate TargetType="ToggleButton">
-                                        <Border Background="#F3EBDD" BorderBrush="#FF402316"
-                                                BorderThickness="2" CornerRadius="12">
-                                            <Grid>
-                                                <ContentPresenter Margin="15,0,40,0"
-                  Content="{Binding SelectionBoxItem,
-                            RelativeSource={RelativeSource AncestorType=ComboBox}}"
-                  VerticalAlignment="Center"/>
-                                                <TextBlock Text="▾" FontSize="24"
-                                                           HorizontalAlignment="Right"
-                                                           VerticalAlignment="Center"
-                                                           Margin="0,0,0,0"/>
-                                            </Grid>
-                                        </Border>
-                                    </ControlTemplate>
-                                </ToggleButton.Template>
-                            </ToggleButton>
-
-                            <!-- выпадающий список -->
-                            <Popup x:Name="Popup" Placement="Bottom"
-                                   IsOpen="{TemplateBinding IsDropDownOpen}"
-                                   AllowsTransparency="True" Focusable="False"
-                                   PopupAnimation="Fade">
-                                <Border Background="#F3EBDD" BorderBrush="#FF402316"
-                                        BorderThickness="2" CornerRadius="12"
-                                        MinWidth="{TemplateBinding ActualWidth}"
-                                        MaxHeight="260">
-                                    <ScrollViewer>
-                                        <StackPanel IsItemsHost="True"/>
-                                    </ScrollViewer>
-                                </Border>
-                            </Popup>
-                        </Grid>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <!-- Кнопки -->
-        <Style x:Key="FormButton" TargetType="Button">
-            <Setter Property="Width" Value="140"/>
-            <Setter Property="Height" Value="46"/>
-            <Setter Property="FontSize" Value="16"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Foreground" Value="#493322"/>
-            <Setter Property="Background" Value="#E9D6B8"/>
-            <Setter Property="BorderBrush" Value="#806044"/>
-            <Setter Property="BorderThickness" Value="1.5"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Margin" Value="8,0"/>
-
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="#DCC29D"/>
-                </Trigger>
-                <Trigger Property="IsPressed" Value="True">
-                    <Setter Property="Background" Value="#C9AA80"/>
-                </Trigger>
-            </Style.Triggers>
-        </Style>
-
     </Window.Resources>
 
-    <!-- Единственный корневой элемент Window -->
+
+    <!-- Основная область окна -->
     <Grid x:Name="NewWordRoot">
 
+        <!-- Фоновое изображение с записками -->
         <Image Source="/Images/WordAddBackground.png"
-               Stretch="Fill"/>
+               Stretch="Fill"
+               IsHitTestVisible="False"/>
 
-        <Grid Margin="30,50,30,25">
+        <!-- Элементы формы располагаются прямо поверх фона -->
+        <Grid Width="430"
+              Margin="20,25"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center">
 
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
-                <RowDefinition Height="*"/>
-                <RowDefinition Height="*"/>
-                <RowDefinition Height="*"/>
-                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
+
             <!-- Заголовок -->
-            <TextBlock Grid.Row="0"
-                       Text="Новое слово"
-                       FontSize="30"
-                       FontWeight="Bold"
-                       Foreground="#493322"
-                       HorizontalAlignment="Center"
-                       VerticalAlignment="Center"
-                       Margin="0,5,0,15"/>
+            <StackPanel Grid.Row="0"
+                        Margin="0,0,0,20">
+
+                <TextBlock Text=""
+                           FontSize="16"
+                           Foreground="#765638"
+                           FontFamily="Segoe UI"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,4"/>
+
+                <TextBlock Text="Новое слово"
+                           FontSize="30"
+                           FontWeight="Bold"
+                           FontFamily="Segoe Script"
+                           HorizontalAlignment="Center"
+                           TextAlignment="Center">
+                    <TextBlock.Foreground>
+                        <RadialGradientBrush>
+                            <GradientStop Color="#FF584029" Offset="0.661"/>
+                            <GradientStop Color="#FFEDC097" Offset="1"/>
+                        </RadialGradientBrush>
+                    </TextBlock.Foreground>
+                </TextBlock>
+
+            </StackPanel>
+
 
             <!-- Испанское слово -->
             <StackPanel Grid.Row="1"
-                        VerticalAlignment="Center">
+                        Margin="0,0,0,17">
+
                 <TextBlock Text="Испанское слово"
                            Style="{StaticResource FieldLabel}"/>
 
                 <TextBox x:Name="SpanishTextBox"
                          Style="{StaticResource InputField}"/>
+
             </StackPanel>
 
-            <!-- Перевод -->
+
+            <!-- Русский перевод -->
             <StackPanel Grid.Row="2"
-                        VerticalAlignment="Center">
+                        Margin="0,0,0,17">
+
                 <TextBlock Text="Русский перевод"
                            Style="{StaticResource FieldLabel}"/>
 
                 <TextBox x:Name="RussianTextBox"
                          Style="{StaticResource InputField}"/>
+
             </StackPanel>
+
 
             <!-- Транскрипция -->
             <StackPanel Grid.Row="3"
-                        VerticalAlignment="Center">
+                        Margin="0,0,0,17">
+
                 <TextBlock Text="Транскрипция"
                            Style="{StaticResource FieldLabel}"/>
 
                 <TextBox x:Name="TranscriptionTextBox"
                          Style="{StaticResource InputField}"/>
+
             </StackPanel>
+
 
             <!-- Категория -->
             <StackPanel Grid.Row="4"
-                        VerticalAlignment="Center">
+                        Margin="0,0,0,25">
+
                 <TextBlock Text="Категория"
                            Style="{StaticResource FieldLabel}"/>
 
                 <ComboBox x:Name="CategoryBox"
                           Style="{StaticResource FancyComboBox}"/>
+
             </StackPanel>
+
 
             <!-- Кнопки -->
             <StackPanel Grid.Row="5"
                         Orientation="Horizontal"
-                        HorizontalAlignment="Center"
-                        VerticalAlignment="Center"
-                        Margin="0,15,0,0">
+                        HorizontalAlignment="Center">
 
                 <Button Content="Сохранить"
                         Click="AddButton_Click"
@@ -245,5 +264,6 @@
             </StackPanel>
 
         </Grid>
+
     </Grid>
 </Window>

@@ -48,9 +48,12 @@ namespace _Hola_
                 CategoryComboBox.Items.Add(category);
             }
             CategoryComboBox.SelectedIndex = 0;
+
             isInitializing = false;
-            if (isInitializing)
-                return;
+
+            currentWords = allWords.ToList();
+
+            ShowNextWord();
 
         }
 

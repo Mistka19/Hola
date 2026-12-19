@@ -109,15 +109,22 @@
                         FontSize="25"
                         FontFamily="Segoe Script"
                         Click="BackButton_Click"/>
-
-                <TextBlock Text="¡Aprendamos palabras!"
+                <Border Background="#E6F3EBDD"
+CornerRadius="15"
+Padding="20,8"
+HorizontalAlignment="Center"
+VerticalAlignment="Center"
+Margin="160,0,280,0">
+                    <TextBlock Text="¡Aprendamos palabras!"
                            FontSize="48"
                            FontWeight="Bold"
                            HorizontalAlignment="Center"
                            VerticalAlignment="Center"
                            Foreground="#FF402316"
                            FontFamily="Segoe Script"
-                           TextAlignment="Center" Margin="0,0,149,0"/>
+                           TextAlignment="Center"/>
+
+                </Border>
             </DockPanel>
 
             <StackPanel Grid.Row="1" Orientation="Horizontal"

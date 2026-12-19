@@ -31,15 +31,22 @@
                         FontFamily="Segoe Script"
                         Click="BackButton_Click"
                         DockPanel.Dock="Left"/>
-
-                <TextBlock Text="El alfabeto español"
+                <Border Background="#E6F3EBDD"
+CornerRadius="15"
+Padding="20,8"
+HorizontalAlignment="Center"
+VerticalAlignment="Center"
+Margin="160,0,280,0">
+                    <TextBlock Text="El alfabeto español"
                            FontSize="48"
                            FontWeight="Bold"
                            HorizontalAlignment="Center"
                            VerticalAlignment="Center"
                            Foreground="#FF402316"
                            FontFamily="Segoe Script"
-                           TextAlignment="Center" Margin="0,0,149,0"/>
+                           TextAlignment="Center"/>
+
+                </Border>
             </DockPanel>
 
             <!-- Карточка детали буквы -->
