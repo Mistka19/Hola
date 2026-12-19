@@ -43,8 +43,14 @@ namespace _Hola_
             wordStorage = new WordStorage();
             wordStorage.LoadFromJson(wordsPath);
             WordLevel wordLevel = new WordLevel(wordStorage.Words);
+            WordTrainingLevel trainingLevel = new WordTrainingLevel();
             levelManager = new LevelManager(
-                            new List<LearningLevel> { alphabetLevel, wordLevel });
+                new List<LearningLevel>
+                {
+                    alphabetLevel,
+                    wordLevel,
+                    trainingLevel
+                });
         }
         private void ShowHome()
         {
@@ -88,8 +94,18 @@ namespace _Hola_
                     ShowWordDetails(e.Word);
                 };
 
-                view.BackRequested += (sender, e) => ShowHome();
+                view.BackRequested += (sender, e) =>
+                {
+                    levelManager.CompleteLevel(2);
+                    ShowHome();
+                };
 
+                ContentHost.Content = view;
+            }
+            else if (level is WordTrainingLevel wordTrainingLevel)
+            {
+                var view = new WordTrainingView(wordStorage.Words);
+                view.BackRequested += (sender, e) => ShowHome();
                 ContentHost.Content = view;
             }
         }
