@@ -82,7 +82,7 @@ namespace _Hola_
             }
             else if (level is WordLevel wordLevel)
             {
-                var view = new WordsView(wordStorage.Words);
+                var view = new WordsView(wordStorage);
                 view.WordSelected += (sender, e) =>
                 {
                     ShowWordDetails(e.Word);

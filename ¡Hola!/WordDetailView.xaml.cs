@@ -24,6 +24,7 @@ namespace _Hola_
             InitializeComponent();
             SpanishText.Text = word.Spanish;
             TranscriptionText.Text = word.Transcription;
+            RussianText.Text = word.Russian;
         }
 
         private void BackButton_Click(object sender, RoutedEventArgs e)

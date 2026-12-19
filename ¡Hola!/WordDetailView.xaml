@@ -49,6 +49,8 @@
                    HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"/>
                     <TextBlock x:Name="TranscriptionText" FontSize="26"
                    HorizontalAlignment="Center" Margin="0,15,0,0"/>
+                    <TextBlock x:Name="RussianText" FontSize="26"
+                    HorizontalAlignment="Center" Margin="0,15,0,0"/>
                 </StackPanel>
             </Border>
 

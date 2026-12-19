@@ -17,9 +17,54 @@ namespace _Hola_
     /// </summary>
     public partial class NewWordAdd : Window
     {
-        public NewWordAdd()
+        // новое слово наружу — его заберёт тот, кто открыл окно
+        public WordItem? AddedWord { get; private set; }
+        public NewWordAdd(IReadOnlyList<WordItem> words)
         {
             InitializeComponent();
+
+            foreach (var category in words
+                         .Select(w => w.Category)
+                         .Distinct()
+                         .OrderBy(c => c))
+            {
+                CategoryBox.Items.Add(category);
+            }
+        }
+        private void AddButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(SpanishTextBox.Text))
+            {
+                MessageBox.Show("Заполни испанское слово.");
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(RussianTextBox.Text))
+            {
+                MessageBox.Show("Заполни русский перевод.");
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(TranscriptionTextBox.Text))
+            {
+                MessageBox.Show("Заполни транскрипцию.");
+                return;
+            }
+            if (CategoryBox.SelectedItem == null)
+            {
+                MessageBox.Show("Выбери категорию.");
+                return;
+            }
+
+            AddedWord = new WordItem(
+                SpanishTextBox.Text,
+                RussianTextBox.Text,
+                TranscriptionTextBox.Text,
+                CategoryBox.SelectedItem.ToString()!);
+            DialogResult = true;
+            Close();
+        }
+        private void CancelButton_Click(object sender, RoutedEventArgs e)
+        {
+            Close();   // окно закроется, AddedWord останется null
         }
     }
 }

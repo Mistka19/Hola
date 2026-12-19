@@ -45,8 +45,9 @@
                                             BorderThickness="2" CornerRadius="12">
                                             <Grid>
                                                 <ContentPresenter Margin="15,0,40,0"
-                                                              Content="{TemplateBinding Content}"
-                                                              VerticalAlignment="Center"/>
+                  Content="{Binding SelectionBoxItem,
+                            RelativeSource={RelativeSource AncestorType=ComboBox}}"
+                  VerticalAlignment="Center"/>
                                                 <TextBlock Text="▾" FontSize="18"
                                                        HorizontalAlignment="Right"
                                                        VerticalAlignment="Center"
@@ -169,6 +170,9 @@
 
                                     <TextBlock Text="{Binding Transcription}"  FontSize="16"
                                                HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                                    <TextBlock Text="{Binding Russian}"  FontSize="16"
+                                    HorizontalAlignment="Center" Margin="0,8,0,0"/>
+
 
                                 </StackPanel>
 

@@ -41,6 +41,7 @@
     <None Remove="Images\Alphabet\yate.png" />
     <None Remove="Images\Alphabet\zapato.png" />
     <None Remove="Images\Background.png" />
+    <None Remove="Images\WordAddBackground.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -137,6 +138,7 @@
     <Resource Include="Images\Background.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Images\WordAddBackground.png" />
   </ItemGroup>
 
 </Project>

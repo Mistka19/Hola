@@ -22,12 +22,14 @@ namespace _Hola_
 
         // событие «выбрали слово» — на будущее, когда появится экран тренировки
         public event EventHandler<WordSelectedEventArgs>? WordSelected;
+        private WordStorage storage;
         private List<WordItem> allWords;
 
-        public WordsView(IReadOnlyList<WordItem> words)
+        public WordsView(WordStorage storage)
         {
             InitializeComponent();
-            allWords = words.ToList();
+            this.storage = storage;
+            allWords = storage.Words.ToList();
             CategoryComboBox.Items.Add("Все категории");
             var categories = allWords
            .Select(word => word.Category)
@@ -92,7 +94,18 @@ namespace _Hola_
 
         private void AddWordButton_Click(object sender, RoutedEventArgs e)
         {
-
+            NewWordAdd newWordAdd = new NewWordAdd(allWords);
+            if (newWordAdd.ShowDialog() == true && newWordAdd.AddedWord != null)
+            {
+                storage.AddWord(newWordAdd.AddedWord);
+                allWords.Add(newWordAdd.AddedWord);
+                // обновляем категории — вдруг added слово с новой категорией
+                CategoryComboBox.Items.Clear();
+                CategoryComboBox.Items.Add("Все категории");
+                foreach (var category in allWords.Select(w => w.Category).Distinct().OrderBy(c => c))
+                    CategoryComboBox.Items.Add(category);
+                CategoryComboBox.SelectedIndex = 0;
+            }
         }
     }
 }

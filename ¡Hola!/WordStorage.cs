@@ -6,7 +6,7 @@ using System.Text.Json;
 
 namespace _Hola_
 {
-    internal class WordStorage
+    public class WordStorage
     {
         private List<WordItem> words;
         private string jsonPath;
