@@ -96,7 +96,7 @@ namespace _Hola_
             NewWordAdd newWordAdd = new NewWordAdd(allWords);
             if (newWordAdd.ShowDialog() == true && newWordAdd.AddedWord != null)
             {
-                storage.AddWord(newWordAdd.AddedWord);
+                storage.Add(newWordAdd.AddedWord);
                 allWords.Add(newWordAdd.AddedWord);
             }
         }

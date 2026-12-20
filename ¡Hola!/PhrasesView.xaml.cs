@@ -56,16 +56,6 @@ namespace _Hola_
             BackRequested?.Invoke(this, EventArgs.Empty);
         }
 
-        private void AddPhrase(object sender, RoutedEventArgs e)
-        {
-            NewPhraseAdd newPhraseAdd = new NewPhraseAdd(allPhrase);
-            if (newPhraseAdd.ShowDialog() == true && newPhraseAdd.AddedPhrase != null)
-            {
-                storage.AddPhrase(newPhraseAdd.AddPhrase);
-                allPhrase.Add(newPhraseAdd.AddPhrase);
-            }
-        }
-
         private void CategoryComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (allPhrase == null)
@@ -90,12 +80,23 @@ namespace _Hola_
 
         private void AddPhraseButton_Click(object sender, RoutedEventArgs e)
         {
-
+            NewPhraseAdd newPhraseAdd = new NewPhraseAdd(allPhrase);
+            if (newPhraseAdd.ShowDialog() == true && newPhraseAdd.AddedPhrase != null)
+            {
+                storage.Add(newPhraseAdd.AddedPhrase);
+                allPhrase.Add(newPhraseAdd.AddedPhrase);
+            }
         }
 
         private void PhraseCard_Click(object sender, MouseButtonEventArgs e)
         {
+            if (sender is not Border card)
+                return;
 
+            if (card.DataContext is not PhraseItem phrase)
+                return;
+
+            PhraseSelected?.Invoke(this, new PhraseSelectedEventArgs(phrase));
         }
     }
 }

@@ -12,11 +12,11 @@
 
         <!-- ОСНОВНОЙ ЭКРАН СО СПИСКОМ БУКВ -->
         <Grid x:Name="AlphabetListView"
-              Margin="30">
+              Margin="35">
 
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
-                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
             <!-- Заголовок и кнопка назад -->
@@ -25,19 +25,19 @@
 
                 <Button Content="← Назад"
                         Padding="15,8"
-                        Width="149"
-                        Height="85"
+                        Width="145"
+                        Height="80"
                         Background="#E9DCC4"
                         BorderThickness="0"
                         FontSize="25"
                         FontFamily="Segoe Script"
-                        Click="BackButton_Click"/>
+                        Click="BackButton_Click" VerticalAlignment="Bottom"/>
                 <Border Background="#E6F3EBDD"
 CornerRadius="15"
 Padding="20,8"
 HorizontalAlignment="Center"
 VerticalAlignment="Center"
-Margin="160,0,280,0">
+Margin="160,50,280,0">
                     <TextBlock Text="El alfabeto español"
                            FontSize="48"
                            FontWeight="Bold"
@@ -67,7 +67,7 @@ Margin="160,0,280,0">
                         <DataTemplate>
 
                             <Border Width="130"
-                                    Height="145"
+                                    Height="160"
                                     Background="#F3EBDD"
                                     CornerRadius="15"
                                     Margin="8"
