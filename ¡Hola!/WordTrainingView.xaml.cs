@@ -94,6 +94,16 @@ namespace _Hola_
 
         private void NextWord_Click(object sender, RoutedEventArgs e)
         {
+            if (currentWord == null || !isAnswerChecked)
+                return;
+
+            currentWords.Remove(currentWord);
+
+            if (currentWords.Count == 0)
+            {
+                ShowTrainingCompleted();
+                return;
+            }
             ShowNextWord();
         }
 
@@ -145,6 +155,26 @@ namespace _Hola_
 
             CheckButton.IsEnabled = true;
             NextButton.Visibility = Visibility.Collapsed;
+        }
+
+        private void ShowTrainingCompleted()
+        {
+            currentWord = null;
+
+            SpanishText.Text = "¡Nivel completado!";
+
+            AnswerTextBox.Clear();
+            AnswerTextBox.IsEnabled = false;
+
+            CheckButton.IsEnabled = false;
+            NextButton.Visibility = Visibility.Collapsed;
+
+            ResultText.Text =
+                $"Все слова пройдены!\n\n" +
+                $"Правильных ответов: {correctCount}\n" +
+                $"Ошибок: {wrongCount}";
+
+            ResultText.Foreground = Brushes.DarkGreen;
         }
     }
 }
