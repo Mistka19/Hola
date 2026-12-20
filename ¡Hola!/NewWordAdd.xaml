@@ -64,29 +64,77 @@
         </Style>
 
         <!-- Выпадающий список -->
-        <Style x:Key="FancyComboBox" TargetType="ComboBox">
-            <Setter Property="Height" Value="48"/>
-            <Setter Property="FontSize" Value="18"/>
-            <Setter Property="FontFamily" Value="Segoe UI"/>
-            <Setter Property="Foreground" Value="#493322"/>
-            <Setter Property="Background" Value="#F5EBD8"/>
-            <Setter Property="BorderBrush" Value="#987653"/>
-            <Setter Property="BorderThickness" Value="1.5"/>
-            <Setter Property="Padding" Value="10,5"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
-        </Style>
-
         <!-- Элементы выпадающего списка -->
         <Style TargetType="ComboBoxItem">
-            <Setter Property="FontSize" Value="17"/>
-            <Setter Property="Foreground" Value="#493322"/>
-            <Setter Property="Padding" Value="12,9"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontFamily" Value="Segoe Script"/>
+            <Setter Property="Padding" Value="15,6"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border x:Name="itemBorder" Background="Transparent"
+                            Padding="{TemplateBinding Padding}">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="itemBorder" Property="Background" Value="#E9DCC4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
 
-            <Style.Triggers>
-                <Trigger Property="IsHighlighted" Value="True">
-                    <Setter Property="Background" Value="#E9DCC4"/>
-                </Trigger>
-            </Style.Triggers>
+        <!-- Сам комбобокс -->
+        <Style x:Key="FancyComboBox" TargetType="ComboBox">
+            <Setter Property="FontFamily" Value="Segoe Script"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="Foreground" Value="#FF402316"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <!-- видимая часть: рамка + выбранное слово + стрелка -->
+                            <ToggleButton x:Name="Toggle" Focusable="False"
+                                      IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border Background="#F3EBDD" BorderBrush="#FF402316"
+                                            BorderThickness="2" CornerRadius="12">
+                                            <Grid>
+                                                <ContentPresenter Margin="15,10,40,0"
+                  Content="{Binding SelectionBoxItem,
+                            RelativeSource={RelativeSource AncestorType=ComboBox}}"
+                  VerticalAlignment="Center"/>
+                                                <TextBlock Text="▾" FontSize="24"
+                                                       HorizontalAlignment="Right"
+                                                       VerticalAlignment="Center"
+                                                       Margin="0,0,14,0"/>
+                                            </Grid>
+                                        </Border>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+
+                            <!-- выпадающий список -->
+                            <Popup x:Name="Popup" Placement="Bottom"
+                               IsOpen="{TemplateBinding IsDropDownOpen}"
+                               AllowsTransparency="True" Focusable="False"
+                               PopupAnimation="Fade">
+                                <Border Background="#F3EBDD" BorderBrush="#FF402316"
+                                    BorderThickness="2" CornerRadius="12"
+                                    MinWidth="{TemplateBinding ActualWidth}"
+                                    MaxHeight="300">
+                                    <ScrollViewer>
+                                        <StackPanel IsItemsHost="True"/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
 
         <!-- Кнопки -->
@@ -178,20 +226,19 @@
                            FontFamily="Segoe UI"
                            HorizontalAlignment="Center"
                            Margin="0,0,0,4"/>
+                <TextBlock Text=""
+           FontSize="16"
+           Foreground="#765638"
+           FontFamily="Segoe UI"
+           HorizontalAlignment="Center"
+           Margin="0,0,0,4"/>
 
                 <TextBlock Text="Новое слово"
                            FontSize="30"
                            FontWeight="Bold"
                            FontFamily="Segoe Script"
                            HorizontalAlignment="Center"
-                           TextAlignment="Center">
-                    <TextBlock.Foreground>
-                        <RadialGradientBrush>
-                            <GradientStop Color="#FF584029" Offset="0.661"/>
-                            <GradientStop Color="#FFEDC097" Offset="1"/>
-                        </RadialGradientBrush>
-                    </TextBlock.Foreground>
-                </TextBlock>
+                           TextAlignment="Center" Foreground="#FF493322"/>
 
             </StackPanel>
 
