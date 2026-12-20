@@ -1,0 +1,283 @@
+﻿<UserControl x:Class="_Hola_.PhrasesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+
+    <UserControl.Resources>
+
+        <!-- Оформление элементов выпадающего списка -->
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontFamily" Value="Segoe Script"/>
+            <Setter Property="Foreground" Value="#FF402316"/>
+            <Setter Property="Padding" Value="15,6"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border x:Name="itemBorder"
+                                Background="Transparent"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter/>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="itemBorder"
+                                        Property="Background"
+                                        Value="#E9DCC4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Оформление ComboBox -->
+        <Style x:Key="FancyComboBox" TargetType="ComboBox">
+            <Setter Property="FontFamily" Value="Segoe Script"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="Foreground" Value="#FF402316"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+
+                        <Grid>
+
+                            <!-- Видимая часть ComboBox -->
+                            <ToggleButton x:Name="Toggle"
+                                          Focusable="False"
+                                          IsChecked="{Binding IsDropDownOpen,
+                                              Mode=TwoWay,
+                                              RelativeSource={RelativeSource TemplatedParent}}">
+
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+
+                                        <Border Background="#F3EBDD"
+                                                BorderBrush="#FF402316"
+                                                BorderThickness="2"
+                                                CornerRadius="12">
+
+                                            <Grid>
+
+                                                <ContentPresenter
+                                                    Margin="15,0,40,0"
+                                                    Content="{Binding SelectionBoxItem,
+                                                    RelativeSource={RelativeSource AncestorType=ComboBox}}"
+                                                    VerticalAlignment="Center"/>
+
+                                                <TextBlock Text="▾"
+                                                           FontSize="18"
+                                                           Foreground="#FF402316"
+                                                           HorizontalAlignment="Right"
+                                                           VerticalAlignment="Center"
+                                                           Margin="0,0,14,0"/>
+
+                                            </Grid>
+
+                                        </Border>
+
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+
+                            </ToggleButton>
+
+                            <!-- Выпадающий список -->
+                            <Popup x:Name="Popup"
+                                   Placement="Bottom"
+                                   IsOpen="{TemplateBinding IsDropDownOpen}"
+                                   AllowsTransparency="True"
+                                   Focusable="False"
+                                   PopupAnimation="Fade">
+
+                                <Border Background="#F3EBDD"
+                                        BorderBrush="#FF402316"
+                                        BorderThickness="2"
+                                        CornerRadius="12"
+                                        MinWidth="{TemplateBinding ActualWidth}"
+                                        MaxHeight="300">
+
+                                    <ScrollViewer>
+                                        <StackPanel IsItemsHost="True"/>
+                                    </ScrollViewer>
+
+                                </Border>
+
+                            </Popup>
+
+                        </Grid>
+
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </UserControl.Resources>
+
+
+    <Grid x:Name="PhrasesRoot">
+
+        <!-- Фоновое изображение -->
+        <Image Source="/Images/AlphabetBackground.jpg"
+               Stretch="Fill"/>
+
+
+        <!-- Основная область страницы -->
+        <Grid Margin="30">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+
+            <!-- Заголовок и кнопка назад -->
+            <DockPanel Grid.Row="0"
+                       Margin="0,0,0,25">
+
+                <Button x:Name="BackButton"
+                        Content="← Назад"
+                        Padding="15,8"
+                        Width="149"
+                        Height="85"
+                        Background="#E9DCC4"
+                        Foreground="#FF402316"
+                        BorderThickness="0"
+                        FontSize="25"
+                        FontFamily="Segoe Script" Click="BackButton_Click"/>
+
+                <Border Background="#E6F3EBDD"
+                        CornerRadius="15"
+                        Padding="20,8"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Margin="160,0,280,0">
+
+                    <TextBlock Text="¡Aprendamos frases!"
+                               FontSize="48"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Foreground="#FF402316"
+                               FontFamily="Segoe Script"
+                               TextAlignment="Center"/>
+
+                </Border>
+
+            </DockPanel>
+
+
+            <!-- Выбор категории и добавление фразы -->
+            <StackPanel Grid.Row="1"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Center"
+                        Margin="0,0,0,20">
+
+                <TextBlock Text="Категория:"
+                           FontSize="22"
+                           VerticalAlignment="Center"
+                           Margin="0,0,10,0"
+                           FontFamily="Segoe Script"
+                           Foreground="#FF402316"/>
+
+                <ComboBox x:Name="CategoryComboBox"
+                          Style="{StaticResource FancyComboBox}"
+                          Width="250"
+                          Height="45" SelectionChanged="CategoryComboBox_SelectionChanged"/>
+
+                <Button x:Name="AddPhraseButton"
+                        Content="＋ Добавить фразу"
+                        Padding="15,8"
+                        Margin="20,0,0,0"
+                        Background="#E9DCC4"
+                        Foreground="#FF402316"
+                        BorderThickness="0"
+                        FontSize="20"
+                        FontFamily="Segoe Script" Click="AddPhraseButton_Click"/>
+
+            </StackPanel>
+
+
+            <!-- Карточки фраз -->
+            <ScrollViewer x:Name="PhrasesScrollViewer"
+                          Grid.Row="2"
+                          VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled">
+
+                <ItemsControl x:Name="PhrasesItems">
+
+                    <!-- Расположение карточек -->
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel HorizontalAlignment="Center"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+
+
+                    <!-- Внешний вид одной карточки -->
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+
+                            <Border Width="260"
+                                    Height="190"
+                                    Background="#F3EBDD"
+                                    CornerRadius="15"
+                                    Margin="10"
+                                    Padding="15"
+                                    Cursor="Hand" MouseLeftButtonUp="PhraseCard_Click">
+
+                                <StackPanel VerticalAlignment="Center">
+
+                                    <!-- Испанская фраза -->
+                                    <TextBlock Text="{Binding Spanish}"
+                                               FontSize="25"
+                                               FontWeight="Bold"
+                                               Foreground="#FF402316"
+                                               HorizontalAlignment="Center"
+                                               TextAlignment="Center"
+                                               TextWrapping="Wrap"/>
+
+                                    <!-- Перевод -->
+                                    <TextBlock Text="{Binding Russian}"
+                                               FontSize="19"
+                                               Foreground="#FF65452E"
+                                               HorizontalAlignment="Center"
+                                               TextAlignment="Center"
+                                               Margin="0,12,0,0"
+                                               TextWrapping="Wrap"/>
+
+                                    <!-- Подсказка -->
+                                    <TextBlock Text="{Binding Clue}"
+                                               FontSize="15"
+                                               Foreground="#FF80674D"
+                                               HorizontalAlignment="Center"
+                                               TextAlignment="Center"
+                                               Margin="0,12,0,0"
+                                               TextWrapping="Wrap"/>
+
+                                    <!-- Категория -->
+                                    <TextBlock Text="{Binding Category}"
+                                               FontSize="14"
+                                               Foreground="#FFA18A6D"
+                                               HorizontalAlignment="Center"
+                                               Margin="0,10,0,0"/>
+
+                                </StackPanel>
+
+                            </Border>
+
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+
+                </ItemsControl>
+
+            </ScrollViewer>
+
+        </Grid>
+
+    </Grid>
+
+</UserControl>

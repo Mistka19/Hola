@@ -20,7 +20,6 @@ namespace _Hola_
     {
         public event EventHandler? BackRequested;
 
-        // событие «выбрали слово» — на будущее, когда появится экран тренировки
         public event EventHandler<WordSelectedEventArgs>? WordSelected;
         private WordStorage storage;
         private List<WordItem> allWords;
@@ -99,12 +98,6 @@ namespace _Hola_
             {
                 storage.AddWord(newWordAdd.AddedWord);
                 allWords.Add(newWordAdd.AddedWord);
-                // обновляем категории — вдруг added слово с новой категорией
-                CategoryComboBox.Items.Clear();
-                CategoryComboBox.Items.Add("Все категории");
-                foreach (var category in allWords.Select(w => w.Category).Distinct().OrderBy(c => c))
-                    CategoryComboBox.Items.Add(category);
-                CategoryComboBox.SelectedIndex = 0;
             }
         }
     }
