@@ -50,13 +50,14 @@ Margin="160,0,280,0">
             </DockPanel>
 
             <!-- Карточка детали буквы -->
-            <Border Grid.Row="1" Width="1000" Height="600" Background="#F3EBDD" CornerRadius="20" Padding="20" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+            <Border Grid.Row="1" Width="1000" Height="600" Background="#F3EBDD"   CornerRadius="20" Padding="20" HorizontalAlignment="Center" VerticalAlignment="Center">
                 <StackPanel VerticalAlignment="Center">
-                    <TextBlock x:Name="SpanishText"     FontSize="60" FontWeight="Bold"
+                    <TextBlock x:Name="SpanishText"  FontFamily="Segoe Script"    FontSize="60" FontWeight="Bold"
                    HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"/>
-                    <TextBlock x:Name="TranscriptionText" FontSize="26"
+                    <TextBlock x:Name="TranscriptionText"   FontFamily="Segoe Script" FontSize="26"
                    HorizontalAlignment="Center" Margin="0,15,0,0"/>
-                    <TextBlock x:Name="RussianText" FontSize="26"
+                    <TextBlock x:Name="RussianText"   FontFamily="Segoe Script" FontSize="26"
                     HorizontalAlignment="Center" Margin="0,15,0,0"/>
                 </StackPanel>
             </Border>

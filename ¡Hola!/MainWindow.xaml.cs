@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -51,12 +51,14 @@ namespace _Hola_
             phraseStorage = new PhraseStorage();
             phraseStorage.LoadFromJson(phrasesPath);
             WordTrainingLevel trainingLevel = new WordTrainingLevel();
+            PhraseTrainingLevel phraseTrainingLevel = new PhraseTrainingLevel();
             levelManager = new LevelManager(
                 new List<LearningLevel>
                 {
                     alphabetLevel,
                     wordLevel,
-                    trainingLevel
+                    trainingLevel,
+                    phraseTrainingLevel
                 });
         }
         private void ShowHome()
@@ -118,7 +120,25 @@ namespace _Hola_
             else if (level is WordTrainingLevel wordTrainingLevel)
             {
                 var view = new WordTrainingView(wordStorage.Words);
-                view.BackRequested += (sender, e) => ShowHome();
+
+                view.BackRequested += (sender, e) =>
+                {
+                    levelManager.CompleteLevel(3);
+                    ShowHome();
+                };
+
+                ContentHost.Content = view;
+            }
+            else if (level is PhraseTrainingLevel phraseTrainingLevel)
+            {
+                var view = new PhraseTrainingLevelView(phraseStorage.Phrases);
+
+                view.BackRequested += (sender, e) =>
+                {
+                    levelManager.CompleteLevel(4);
+                    ShowHome();
+                };
+
                 ContentHost.Content = view;
             }
         }
