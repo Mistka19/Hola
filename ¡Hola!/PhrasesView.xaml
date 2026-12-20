@@ -118,60 +118,16 @@
 
 
     <Grid x:Name="PhrasesRoot">
-
-        <!-- Фоновое изображение -->
-        <Image Source="/Images/AlphabetBackground.jpg"
-               Stretch="Fill"/>
-
-
         <!-- Основная область страницы -->
-        <Grid Margin="30">
-
+        <Grid Margin="15">
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
 
-            <!-- Заголовок и кнопка назад -->
-            <DockPanel Grid.Row="0"
-                       Margin="0,0,0,25">
-
-                <Button x:Name="BackButton"
-                        Content="← Назад"
-                        Padding="15,8"
-                        Width="149"
-                        Height="85"
-                        Background="#E9DCC4"
-                        Foreground="#FF402316"
-                        BorderThickness="0"
-                        FontSize="25"
-                        FontFamily="Segoe Script" Click="BackButton_Click"/>
-
-                <Border Background="#E6F3EBDD"
-                        CornerRadius="15"
-                        Padding="20,8"
-                        HorizontalAlignment="Center"
-                        VerticalAlignment="Center"
-                        Margin="160,0,280,0">
-
-                    <TextBlock Text="¡Aprendamos frases!"
-                               FontSize="48"
-                               FontWeight="Bold"
-                               HorizontalAlignment="Center"
-                               VerticalAlignment="Center"
-                               Foreground="#FF402316"
-                               FontFamily="Segoe Script"
-                               TextAlignment="Center"/>
-
-                </Border>
-
-            </DockPanel>
-
-
             <!-- Выбор категории и добавление фразы -->
-            <StackPanel Grid.Row="1"
+            <StackPanel Grid.Row="0"
                         Orientation="Horizontal"
                         HorizontalAlignment="Center"
                         Margin="0,0,0,20">
@@ -203,7 +159,7 @@
 
             <!-- Карточки фраз -->
             <ScrollViewer x:Name="PhrasesScrollViewer"
-                          Grid.Row="2"
+                          Grid.Row="1"
                           VerticalScrollBarVisibility="Auto"
                           HorizontalScrollBarVisibility="Disabled">
 
@@ -223,7 +179,7 @@
 
                             <Border Width="260"
                                     Height="190"
-                                    Background="#F3EBDD"
+                                    Background="#E9DCC4"
                                     CornerRadius="15"
                                     Margin="10"
                                     Padding="15"
@@ -248,22 +204,6 @@
                                                TextAlignment="Center"
                                                Margin="0,12,0,0"
                                                TextWrapping="Wrap"/>
-
-                                    <!-- Подсказка -->
-                                    <TextBlock Text="{Binding Clue}"
-                                               FontSize="15"
-                                               Foreground="#FF80674D"
-                                               HorizontalAlignment="Center"
-                                               TextAlignment="Center"
-                                               Margin="0,12,0,0"
-                                               TextWrapping="Wrap"/>
-
-                                    <!-- Категория -->
-                                    <TextBlock Text="{Binding Category}"
-                                               FontSize="14"
-                                               Foreground="#FFA18A6D"
-                                               HorizontalAlignment="Center"
-                                               Margin="0,10,0,0"/>
 
                                 </StackPanel>
 

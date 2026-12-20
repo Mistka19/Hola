@@ -11,6 +11,7 @@
 
   <ItemGroup>
     <None Remove="Data\alphabet.json" />
+    <None Remove="Data\phrases.json" />
     <None Remove="Data\words.json" />
     <None Remove="Images\AlphabetBackground.jpg" />
     <None Remove="Images\Alphabet\avion.png" />
@@ -46,6 +47,9 @@
 
   <ItemGroup>
     <Content Include="Data\alphabet.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\phrases.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Data\words.json">

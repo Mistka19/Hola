@@ -81,53 +81,18 @@
     </UserControl.Resources>
 
     <Grid x:Name="WordsRoot">
-
-        <!-- ОБЩИЙ ФОН АЛФАВИТА -->
-        <Image Source="/Images/AlphabetBackground.jpg"
-               Stretch="Fill"/>
-
         <!-- ОСНОВНОЙ ЭКРАН СО СПИСКОМ БУКВ -->
         <Grid x:Name="WordsListView"
-              Margin="30">
+              Margin="15">
 
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
-            <!-- Заголовок и кнопка назад -->
-            <DockPanel Grid.Row="0"
-                       Margin="0,0,0,25">
 
-                <Button Content="← Назад"
-                        Padding="15,8"
-                        Width="149"
-                        Height="85"
-                        Background="#E9DCC4"
-                        BorderThickness="0"
-                        FontSize="25"
-                        FontFamily="Segoe Script"
-                        Click="BackButton_Click"/>
-                <Border Background="#E6F3EBDD"
-CornerRadius="15"
-Padding="20,8"
-HorizontalAlignment="Center"
-VerticalAlignment="Center"
-Margin="160,0,280,0">
-                    <TextBlock Text="¡Aprendamos palabras!"
-                           FontSize="48"
-                           FontWeight="Bold"
-                           HorizontalAlignment="Center"
-                           VerticalAlignment="Center"
-                           Foreground="#FF402316"
-                           FontFamily="Segoe Script"
-                           TextAlignment="Center"/>
 
-                </Border>
-            </DockPanel>
-
-            <StackPanel Grid.Row="1" Orientation="Horizontal"
+            <StackPanel Grid.Row="0" Orientation="Horizontal"
             HorizontalAlignment="Center" Margin="0,0,0,20">
 
                 <TextBlock Text="Категория:" FontSize="22"
@@ -148,7 +113,7 @@ Margin="160,0,280,0">
 
             <!-- Карточки слов -->
             <ScrollViewer x:Name="WordsScrollViewer"
-                          Grid.Row="2"
+                          Grid.Row="1"
                           VerticalScrollBarVisibility="Auto">
 
                 <ItemsControl x:Name="WordsItems">
@@ -163,7 +128,7 @@ Margin="160,0,280,0">
                         <DataTemplate>
 
                             <Border Width="200" Height="150"
-                                    Background="#F3EBDD"
+                                    Background="#E9DCC4"
                                     CornerRadius="15"
                                     Margin="8"
                                     Padding="10"
@@ -174,9 +139,6 @@ Margin="160,0,280,0">
 
                                     <TextBlock Text="{Binding Spanish}"        FontSize="26" FontWeight="Bold"
                                                HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"/>
-
-                                    <TextBlock Text="{Binding Transcription}"  FontSize="16"
-                                               HorizontalAlignment="Center" Margin="0,8,0,0"/>
                                     <TextBlock Text="{Binding Russian}"  FontSize="16"
                                     HorizontalAlignment="Center" Margin="0,8,0,0"/>
 

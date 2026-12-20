@@ -19,6 +19,7 @@ namespace _Hola_
         private AlphabetStorage alphabetStorage;
         private List<WordItem> allWords;
         private WordStorage wordStorage;
+        private PhraseStorage phraseStorage;
         private LevelManager levelManager;
         public MainWindow()
         {
@@ -43,6 +44,12 @@ namespace _Hola_
             wordStorage = new WordStorage();
             wordStorage.LoadFromJson(wordsPath);
             WordLevel wordLevel = new WordLevel(wordStorage.Words);
+            string phrasesPath = System.IO.Path.Combine(
+                AppDomain.CurrentDomain.BaseDirectory,
+                "Data",
+                "phrases.json");
+            phraseStorage = new PhraseStorage();
+            phraseStorage.LoadFromJson(phrasesPath);
             WordTrainingLevel trainingLevel = new WordTrainingLevel();
             levelManager = new LevelManager(
                 new List<LearningLevel>
@@ -88,10 +95,16 @@ namespace _Hola_
             }
             else if (level is WordLevel wordLevel)
             {
-                var view = new WordsView(wordStorage);
+                var view = new WordLearningView(wordStorage, phraseStorage);
+
                 view.WordSelected += (sender, e) =>
                 {
                     ShowWordDetails(e.Word);
+                };
+
+                view.PhraseSelected += (sender, e) =>
+                {
+                    ShowPhraseDetails(e.Phrase);
                 };
 
                 view.BackRequested += (sender, e) =>
@@ -134,5 +147,18 @@ namespace _Hola_
 
             ContentHost.Content = view;
         }
+
+        private void ShowPhraseDetails(PhraseItem phrase)
+        {
+            var view = new PhraseDetailView(phrase);
+
+            view.BackRequested += (sender, e) =>
+            {
+                OpenLevel(2);
+            };
+
+            ContentHost.Content = view;
+        }
+
     }
 }
